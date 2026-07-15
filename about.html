@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Dave Brian Librea</title>
+  <meta name="description" content="About Me page for Dave Brian Librea." />
+  <style>
+    :root{
+      --bg:#050816;
+      --bg2:#071022;
+      --panel:rgba(10,18,38,.72);
+      --text:#eaf0ff;
+      --muted:#9fb0d0;
+      --line:rgba(145,170,255,.16);
+      --accent:#7c5cff;
+      --accent2:#23d5ff;
+      --accent3:#48ffb5;
+      --rose1:#ff7aa8;
+      --rose2:#ff4d88;
+      --shadow:0 24px 80px rgba(0,0,0,.45);
+      --radius:24px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,92,255,.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(35,213,255,.12), transparent 28%),
+        linear-gradient(180deg, #040711 0%, #050816 55%, #03050c 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.08) .8px, transparent .8px);
+      background-size:26px 26px;
+      opacity:.16;
+      pointer-events:none;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 90%);
+    }
+
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(var(--max), calc(100% - 32px)); margin:0 auto; position:relative; z-index:1;}
+
+    header{
+      padding:20px 0;
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(16px);
+      background:linear-gradient(180deg, rgba(5,8,22,.82), rgba(5,8,22,.36));
+      border-bottom:1px solid rgba(255,255,255,.04);
+    }
+
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:20px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:-.03em; font-size:1.05rem}
+    .brand-mark{
+      width:38px;height:38px;border-radius:12px;
+      background:linear-gradient(135deg, rgba(124,92,255,1), rgba(35,213,255,1));
+      box-shadow:0 0 0 6px rgba(124,92,255,.1), 0 16px 36px rgba(124,92,255,.32);
+      position:relative; overflow:hidden;
+    }
+    .brand-mark::after{
+      content:""; position:absolute; inset:9px;
+      border-radius:9px; border:2px solid rgba(255,255,255,.85);
+      transform:rotate(18deg); opacity:.92;
+    }
+    .nav-links{display:flex; align-items:center; gap:20px; color:var(--muted); font-size:.95rem; flex-wrap:wrap}
+    .nav-links a:hover{color:var(--text)}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(135deg, rgba(124,92,255,.18), rgba(35,213,255,.12));
+      color:var(--text);
+      transition:transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    .btn:hover{
+      transform:translateY(-1px);
+      border-color:rgba(35,213,255,.32);
+      box-shadow:0 18px 44px rgba(124,92,255,.18);
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color:transparent;
+      color:#06101d;
+      font-weight:800;
+      box-shadow:0 20px 60px rgba(35,213,255,.22);
+    }
+    .btn::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -40% auto;
+      width:120px;
+      height:120px;
+      background:radial-gradient(circle, rgba(255,255,255,.28), transparent 65%);
+      opacity:0;
+      transform:scale(.7);
+      transition:opacity 220ms ease, transform 220ms ease;
+      pointer-events:none;
+    }
+    .btn:hover::after{opacity:1; transform:scale(1)}
+
+    main{padding:34px 0 72px}
+
+    .hero{
+      padding:32px 0 24px;
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:20px;
+      align-items:stretch;
+    }
+
+    .panel{
+      padding:28px;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)),
+        rgba(7,14,30,.78);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at top left, rgba(124,92,255,.18), transparent 40%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04);
+      color:#b8c6ea;
+      font-size:.9rem;
+      margin-bottom:18px;
+      position:relative;
+      z-index:1;
+    }
+    .eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3); box-shadow:0 0 0 6px rgba(72,255,181,.12)}
+
+    h1{
+      margin:0;
+      font-size:clamp(2.4rem,5vw,4.6rem);
+      line-height:.95;
+      letter-spacing:-.06em;
+      position:relative;
+      z-index:1;
+    }
+    .gradient-text{
+      background:linear-gradient(135deg, #ffffff 0%, #c9d4ff 24%, #7c5cff 58%, #23d5ff 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1.03rem;
+      margin:18px 0 0;
+      max-width:70ch;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .photo-placeholder{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+    }
+    .photo-card{
+      width:100%;
+      display:grid;
+      place-items:center;
+      gap:14px;
+    }
+    .avatar{
+      width:140px;
+      height:140px;
+      border-radius:32px;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      object-fit:cover;
+      background:rgba(255,255,255,.04);
+    }
+    .placeholder-label{
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .section-title{
+      margin:34px 0 14px;
+      font-size:1.4rem;
+      letter-spacing:-.04em;
+    }
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:end;
+      margin:0 0 18px;
+    }
+    .section-head .lead{
+      margin:0;
+      color:var(--muted);
+      max-width:62ch;
+      line-height:1.65;
+    }
+
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+    .card{
+      padding:22px;
+      border-radius:22px;
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      box-shadow:0 18px 50px rgba(0,0,0,.16);
+      overflow:hidden;
+      position:relative;
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:1.2rem;
+      letter-spacing:-.03em;
+    }
+    .card p,.card li{
+      color:var(--muted);
+      line-height:1.7;
+      margin:0;
+    }
+    .card ul{margin:0; padding-left:18px}
+    .card li{margin-bottom:8px}
+
+    .badge-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:#dbe6ff;
+      font-size:.9rem;
+      transition:transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .chip:hover{
+      transform:translateY(-1px);
+      border-color:rgba(35,213,255,.28);
+      box-shadow:0 16px 36px rgba(124,92,255,.12);
+      background:rgba(255,255,255,.08);
+    }
+
+    .divider{
+      height:1px;
+      margin:20px 0;
+      background:linear-gradient(90deg, transparent, rgba(35,213,255,.35), rgba(124,92,255,.45), transparent);
+      border:none;
+    }
+
+    /* Quote cards */
+    .belief-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .belief-card{
+      padding:18px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04)),
+        rgba(8,14,30,.72);
+      backdrop-filter:blur(18px);
+      box-shadow:0 24px 60px rgba(0,0,0,.2);
+      position:relative;
+      overflow:hidden;
+      min-height:240px;
+    }
+
+    .belief-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,.14), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(35,213,255,.10), transparent 35%);
+      pointer-events:none;
+    }
+
+    .belief-title{
+      position:relative;
+      z-index:1;
+      font-weight:800;
+      letter-spacing:-.03em;
+      font-size:1.05rem;
+      margin-bottom:8px;
+    }
+
+    .belief-text{
+      position:relative;
+      z-index:1;
+      color:#eef3ff;
+      line-height:1.75;
+      margin:0 0 16px;
+      font-size:1rem;
+    }
+
+    .belief-actions{
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:auto;
+    }
+
+    .like-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      backdrop-filter:blur(18px);
+      transition:
+        transform 240ms cubic-bezier(.22,1.55,.36,1),
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background 220ms ease;
+      position:relative;
+      overflow:hidden;
+      user-select:none;
+    }
+
+    .like-btn::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(255,255,255,.22), transparent 35%, rgba(255,255,255,.06));
+      opacity:.65;
+      pointer-events:none;
+    }
+
+    .like-btn:hover{
+      transform:translateY(-1px);
+      border-color:rgba(35,213,255,.22);
+      box-shadow:0 14px 36px rgba(124,92,255,.16);
+    }
+
+    .like-btn:active{
+      transform:scale(.96);
+    }
+
+    .like-btn .heart{
+      font-size:1rem;
+      line-height:1;
+      transform:translateY(0);
+      transition:transform 240ms cubic-bezier(.22,1.55,.36,1);
+    }
+
+    .like-btn .count{
+      font-weight:800;
+      letter-spacing:-.02em;
+      min-width:18px;
+    }
+
+    .like-btn.liked{
+      background:linear-gradient(135deg, rgba(255,122,168,.24), rgba(255,77,136,.16));
+      border-color:rgba(255,122,168,.28);
+      box-shadow:0 0 0 1px rgba(255,255,255,.08) inset, 0 14px 36px rgba(255,77,136,.14);
+    }
+
+    .like-btn.liked .heart{
+      transform:scale(1.12);
+      text-shadow:0 0 12px rgba(255,122,168,.45);
+    }
+
+    .like-btn.bounce{
+      animation:likeBounce 560ms cubic-bezier(.22,1.55,.36,1);
+    }
+
+    @keyframes likeBounce{
+      0%{transform:scale(1)}
+      40%{transform:scale(1.18)}
+      70%{transform:scale(.98)}
+      100%{transform:scale(1)}
+    }
+
+    .spark{
+      position:absolute;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,122,168,1) 40%, rgba(255,122,168,0) 72%);
+      pointer-events:none;
+      opacity:0;
+      transform:translate(0,0) scale(0.7);
+      animation:sparkFly 700ms ease-out forwards;
+      filter:drop-shadow(0 0 8px rgba(255,122,168,.3));
+    }
+
+    .spark.heart{
+      width:10px;
+      height:10px;
+      background:transparent;
+      font-size:10px;
+      line-height:1;
+      opacity:0;
+    }
+
+    .spark.heart::before{
+      content:"❤";
+      color:#ff89b1;
+      display:block;
+      transform:translateY(-1px);
+    }
+
+    @keyframes sparkFly{
+      0%{opacity:0; transform:translate(0,0) scale(.7)}
+      12%{opacity:1}
+      100%{opacity:0; transform:translate(var(--dx), var(--dy)) scale(1.15)}
+    }
+
+    .right-now{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .glass-strip{
+      padding:18px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+      backdrop-filter:blur(20px);
+      box-shadow:0 18px 50px rgba(0,0,0,.15);
+    }
+
+    .glass-strip strong{
+      display:block;
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+
+    .glass-strip p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .bullet-list{
+      margin:10px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .vibe-card{
+      min-height:100%;
+      padding:18px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      box-shadow:0 18px 50px rgba(0,0,0,.14);
+    }
+
+    .vibe-card h3{
+      margin:0 0 10px;
+      font-size:1.05rem;
+      letter-spacing:-.03em;
+    }
+
+    .vibe-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .small-divider{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(35,213,255,.35), rgba(124,92,255,.35), transparent);
+      margin:18px 0;
+      border:none;
+    }
+
+    footer{
+      padding:28px 0 36px;
+      color:#7f8bab;
+      font-size:.92rem;
+    }
+
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:center;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:22px;
+    }
+    .footer-links{display:flex; gap:16px; flex-wrap:wrap}
+    .footer-links a:hover{color:var(--text)}
+
+    .fade-in{
+      animation:fadeInUp .45s ease both;
+    }
+    @keyframes fadeInUp{
+      from{opacity:0; transform:translateY(8px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    @media (max-width: 1000px){
+      .belief-grid{grid-template-columns:1fr}
+      .hero{grid-template-columns:1fr}
+      .right-now{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 760px){
+      .nav-links{gap:12px}
+      .grid{grid-template-columns:1fr}
+      .footer-row{flex-direction:column; align-items:flex-start}
+      .hero p{font-size:1rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <span>Dave Brian Librea</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="login.html">Log In</a>
+      </nav>
+      <a class="btn btn-primary" href="login.html">Log In</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="panel">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          About Me
+        </div>
+
+        <h1 class="fade-in"><span class="gradient-text">Dave Brian Librea</span></h1>
+
+        <p class="fade-in">
+          I’m Dave Brian Librea, an IT student who’s really into music, programming, and building things with code.
+          I like learning how things work, then using that curiosity to solve problems and make ideas feel real.
+        </p>
+
+        <p class="fade-in">
+          Outside of class, I spend time exploring new tech, playing instruments, and playing games.
+          I also tend to overthink things a little — but that usually helps me notice details and find better solutions.
+          At the end of the day, I just want to keep learning, keep creating, and be proud of the things I make.
+          *BTW, I put a secret button here that will lead you to music.html. Try to find it!*
+        </p>
+
+        <div class="badge-row">
+          <span class="chip">IT Student</span>
+          <!-- Replace the "Music lover" chip in about.html with this -->
+<a class="chip" href="music.html" aria-label="Open music page">Music lover</a>
+
+          <span class="chip">Problem solver</span>
+          <span class="chip">Creative thinker</span>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="glass-strip">
+          <strong>Warm closing line</strong>
+          <p>
+            I believe progress can be calm, honest, and small — and that’s still enough to build something meaningful.
+          </p>
+        </div>
+      </div>
+
+      <aside class="panel photo-placeholder">
+        <div class="photo-card">
+          <img
+            src="portrait-of-smiling-young-asian-male-college-student-with-a-backpack-and-touching-open-laptop-notebook-isolated-on-white-background-photo.webp"
+            alt="Dave Brian Librea"
+            class="avatar"
+          />
+          <div class="placeholder-label">
+            A photo that fits the vibe — enjoyed, simple, and personal.
+            <br />
+            Just a student who vibes coding.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <h2 class="section-title">Wholesome notes</h2>
+    <section class="grid">
+      <article class="card">
+        <h2>Interests</h2>
+        <p>
+          Music, programming, and coding are the things that keep me curious.
+          I like creating, learning, and seeing how small ideas can turn into something useful.
+        </p>
+        <div class="badge-row">
+          <span class="chip">Music</span>
+          <span class="chip">Coding</span>
+          <span class="chip">Learning</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Skills</h2>
+        <ul>
+          <li>Playing instruments</li>
+          <li>Gaming</li>
+          <li>Problem solving</li>
+          <li>Overthinking, but in a productive way</li>
+        </ul>
+        <div class="badge-row">
+          <span class="chip">Instruments</span>
+          <span class="chip">Games</span>
+          <span class="chip">Logic</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="beliefs-title">
+      <div class="section-head">
+        <div>
+          <h2 id="beliefs-title">Things I believe in</h2>
+        </div>
+        <p class="lead">
+          Tap a quote to like it. The glass button animation stays saved after refresh.
+        </p>
+      </div>
+
+      <div class="belief-grid">
+        <article class="belief-card">
+          <div class="belief-title">Small progress still matters</div>
+          <p class="belief-text">
+            I believe slow progress is still progress. Some days are just about showing up, learning a little more,
+            and keeping the momentum alive.
+          </p>
+          <div class="belief-actions">
+            <button class="like-btn" type="button" data-like-key="belief-1">
+              <span class="heart">❤</span>
+              <span>Like</span>
+              <span class="count">0</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="belief-card">
+          <div class="belief-title">Be patient with your growth</div>
+          <p class="belief-text">
+            I believe you don’t need to have everything figured out right away.
+            Growing at your own pace is still moving in the right direction.
+          </p>
+          <div class="belief-actions">
+            <button class="like-btn" type="button" data-like-key="belief-2">
+              <span class="heart">❤</span>
+              <span>Like</span>
+              <span class="count">0</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="belief-card">
+          <div class="belief-title">Create with care</div>
+          <p class="belief-text">
+            I believe even simple things feel better when they’re made honestly.
+            Whether it’s code, music, or a page like this, care makes it feel real.
+          </p>
+          <div class="belief-actions">
+            <button class="like-btn" type="button" data-like-key="belief-3">
+              <span class="heart">❤</span>
+              <span>Like</span>
+              <span class="count">0</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="right-now-title">
+      <div class="section-head">
+        <div>
+          <h2 id="right-now-title">Right now</h2>
+        </div>
+        <p class="lead">
+          A casual “life update” strip to make the page feel more human.
+        </p>
+      </div>
+
+      <div class="right-now">
+        <div class="glass-strip">
+          <strong>A day in my life</strong>
+          <ul class="bullet-list">
+            <li>Learning more about IT and coding.</li>
+            <li>Listening to music while thinking about ideas.</li>
+            <li>Practicing instruments when I want to reset.</li>
+            <li>Playing games and solving problems in my own way.</li>
+          </ul>
+        </div>
+
+        <div class="vibe-card">
+          <h3>Currently vibing to</h3>
+          <p>
+            Placeholder playlist / song / artist space.
+            You can swap this later with whatever you’re listening to right now.
+          </p>
+          <hr class="small-divider" />
+          <p>
+            Add a favorite song, playlist, or even a tiny embed later if you want this section to feel more alive.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="currently-title">
+      <div class="section-head">
+        <div>
+          <h2 id="currently-title">Currently focused on</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Learning, building, repeating</h2>
+        <p>
+          I’m focusing on improving my coding skills, understanding more about IT, and getting better at building
+          things step by step. I also like learning through music, problem solving, and trying new ideas.
+        </p>
+        <hr class="small-divider" />
+        <p style="margin:0;">
+          Tip: the quote buttons above are interactive and give the page that soft glassy feel when clicked.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>Dave Brian Librea</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="login.html">Log In</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'dave-about-likes-v1';
+
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const buttons = document.querySelectorAll('.like-btn');
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addParticles(btn) {
+      const rect = btn.getBoundingClientRect();
+      const parent = btn;
+
+      const hearts = ['❤', '✦', '✧', '❤', '✦'];
+
+      hearts.forEach((symbol, i) => {
+        const spark = document.createElement('span');
+        spark.className = 'spark' + (symbol === '❤' ? ' heart' : '');
+        if (symbol !== '❤') spark.textContent = symbol;
+
+        const startX = rect.width / 2 - 4;
+        const startY = rect.height / 2 - 4;
+        const dx = (Math.random() * 90 - 45) + 'px';
+        const dy = (Math.random() * -80 - 18) + 'px';
+
+        spark.style.left = startX + 'px';
+        spark.style.top = startY + 'px';
+        spark.style.setProperty('--dx', dx);
+        spark.style.setProperty('--dy', dy);
+        spark.style.animationDelay = (i * 25) + 'ms';
+
+        parent.appendChild(spark);
+        spark.addEventListener('animationend', () => spark.remove());
+      });
+    }
+
+    function setLiked(btn, liked) {
+      const key = btn.dataset.likeKey;
+      const countEl = btn.querySelector('.count');
+      const count = Number(state[key]?.count ?? 0);
+
+      btn.classList.toggle('liked', liked);
+      countEl.textContent = count;
+
+      if (liked) {
+        btn.classList.add('liked');
+      } else {
+        btn.classList.remove('liked');
+      }
+    }
+
+    function updateButton(btn) {
+      const key = btn.dataset.likeKey;
+      const countEl = btn.querySelector('.count');
+      const liked = !!state[key]?.liked;
+      const count = Number(state[key]?.count ?? 0);
+
+      btn.classList.toggle('liked', liked);
+      countEl.textContent = count;
+    }
+
+    buttons.forEach((btn) => {
+      const key = btn.dataset.likeKey;
+
+      if (!state[key]) {
+        state[key] = { liked: false, count: 0 };
+      }
+
+      updateButton(btn);
+
+      btn.addEventListener('click', () => {
+        state[key].liked = !state[key].liked;
+        state[key].count = Math.max(0, Number(state[key].count || 0) + (state[key].liked ? 1 : -1));
+
+        if (state[key].count < 0) state[key].count = 0;
+
+        saveState();
+        updateButton(btn);
+
+        btn.classList.remove('bounce');
+        void btn.offsetWidth;
+        btn.classList.add('bounce');
+
+        addParticles(btn);
+      });
+    });
+  </script>
+</body>
+</html>

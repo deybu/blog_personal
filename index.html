@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dave Brian Librea</title>
+  <style>
+    :root{
+      --bg:#050816;--text:#eaf0ff;--muted:#9fb0d0;
+      --line:rgba(145,170,255,.16);--accent:#7c5cff;--accent2:#23d5ff;
+      --shadow:0 24px 80px rgba(0,0,0,.45);--max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left,rgba(124,92,255,.18),transparent 30%),
+        radial-gradient(circle at top right,rgba(35,213,255,.12),transparent 28%),
+        linear-gradient(180deg,#040711 0%,#050816 55%,#03050c 100%);
+      min-height:100vh;overflow-x:hidden;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.08) .8px,transparent .8px);
+      background-size:26px 26px;opacity:.16;pointer-events:none;
+      mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 90%);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 32px));margin:0 auto;position:relative;z-index:1}
+    header{padding:20px 0;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(5,8,22,.82),rgba(5,8,22,.36));border-bottom:1px solid rgba(255,255,255,.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em;font-size:1.05rem}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,rgba(124,92,255,1),rgba(35,213,255,1));box-shadow:0 0 0 6px rgba(124,92,255,.1),0 16px 36px rgba(124,92,255,.32);position:relative;overflow:hidden}
+    .brand-mark::after{content:"";position:absolute;inset:9px;border-radius:9px;border:2px solid rgba(255,255,255,.85);transform:rotate(18deg);opacity:.92}
+    .nav-links{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.95rem}
+    .nav-links a:hover{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(35,213,255,.12));color:var(--text);transition:transform 180ms ease,box-shadow 180ms ease;cursor:pointer}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 18px 44px rgba(124,92,255,.18)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#06101d;font-weight:800;box-shadow:0 20px 60px rgba(35,213,255,.22)}
+    main{padding:34px 0 72px}
+    .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center;min-height:calc(100vh - 110px);padding:24px 0 48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#b8c6ea;font-size:.9rem;margin-bottom:20px}
+    .eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#48ffb5;box-shadow:0 0 0 6px rgba(72,255,181,.12)}
+    h1{margin:0;font-size:clamp(3rem,7vw,6.5rem);line-height:.92;letter-spacing:-.06em;max-width:10ch}
+    .gradient-text{background:linear-gradient(135deg,#ffffff 0%,#c9d4ff 24%,#7c5cff 58%,#23d5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{margin:22px 0 28px;max-width:62ch;font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.7;color:var(--muted)}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+    .mini-stats{display:flex;flex-wrap:wrap;gap:14px}
+    .stat{padding:14px 16px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;min-width:160px}
+    .stat strong{display:block;font-size:1.05rem;letter-spacing:-.03em;margin-bottom:4px}
+    .stat span{color:var(--muted);font-size:.9rem}
+    .hero-visual{position:relative;display:grid;place-items:center;min-height:560px}
+    .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9;animation:float 8s ease-in-out infinite}
+    .orb.one{width:250px;height:250px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(124,92,255,.9) 40%,rgba(124,92,255,.1) 72%,transparent 75%);box-shadow:0 0 120px rgba(124,92,255,.2);transform:translate(-30px,-80px)}
+    .orb.two{width:190px;height:190px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),rgba(35,213,255,.82) 42%,rgba(35,213,255,.08) 75%,transparent 80%);box-shadow:0 0 100px rgba(35,213,255,.16);transform:translate(110px,90px);animation-delay:-1.8s}
+    .glass-panel{position:relative;width:min(100%,440px);padding:24px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)),rgba(7,14,30,.78);box-shadow:var(--shadow);backdrop-filter:blur(18px);overflow:hidden}
+    .glass-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(124,92,255,.18),transparent 40%);pointer-events:none}
+    .panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;color:#dbe6ff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:.88rem}
+    .pulse{width:8px;height:8px;border-radius:50%;background:#48ffb5;box-shadow:0 0 0 7px rgba(72,255,181,.12)}
+    .terminal{position:relative;min-height:360px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(7,12,26,.86),rgba(4,7,16,.94));overflow:hidden;padding:18px}
+    .terminal::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 49%,rgba(255,255,255,.02) 50%,transparent 51%) 0 0/12px 100%,linear-gradient(180deg,transparent 0 49%,rgba(255,255,255,.02) 50%,transparent 51%) 0 0/100% 12px;opacity:.16;pointer-events:none}
+    .terminal-line{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;color:#dbe6ff;line-height:1.55;font-size:.95rem}
+    .prompt{color:#7c5cff;font-weight:700;min-width:70px}
+    .terminal-title{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;margin:8px 0 14px}
+    .section{padding:30px 0}
+    .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}
+    .section h2{margin:0;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.05em;line-height:1}
+    .section p.lead{margin:0;color:var(--muted);max-width:62ch;line-height:1.65}
+    .article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .article{padding:24px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03);box-shadow:0 18px 50px rgba(0,0,0,.16)}
+    .article .tag{display:inline-flex;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#d7e2ff;font-size:.84rem;margin-bottom:14px}
+    .article h3{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.03em}
+    .article p{margin:0;color:var(--muted);line-height:1.7}
+    .article p+p{margin-top:12px}
+    .quote-block{margin:10px 0 0;padding:36px 32px;border-radius:24px;border:1px solid rgba(124,92,255,.22);background:linear-gradient(135deg,rgba(124,92,255,.08),rgba(35,213,255,.05));text-align:center;position:relative;overflow:hidden}
+    .quote-block::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(124,92,255,.1),transparent 70%);pointer-events:none}
+    .quote-text{font-size:clamp(1.3rem,3vw,2rem);font-weight:700;letter-spacing:-.04em;line-height:1.3;margin:0 0 10px;position:relative;z-index:1}
+    .quote-attr{color:var(--muted);font-size:.9rem;position:relative;z-index:1}
+    .glow-divider{height:1px;margin:18px 0;background:linear-gradient(90deg,transparent,rgba(124,92,255,.5),rgba(35,213,255,.4),transparent)}
+    .badge-section{padding:20px 0 10px}
+    .badge-section h2{margin:0 0 14px;font-size:1.4rem;letter-spacing:-.04em}
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#d7e2ff;font-size:.92rem;transition:border-color 160ms ease,background 160ms ease}
+    .badge:hover{border-color:rgba(35,213,255,.32);background:rgba(35,213,255,.06)}
+    .cards-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+    .now-card{padding:24px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.16);position:relative;overflow:hidden}
+    .now-card::after{content:"";position:absolute;inset:auto -20% -25% auto;width:160px;height:160px;background:radial-gradient(circle,rgba(124,92,255,.12),transparent 70%);pointer-events:none}
+    .now-card .label{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(72,255,181,.2);background:rgba(72,255,181,.06);color:#9dffd8;font-size:.82rem;margin-bottom:14px}
+    .now-card h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:-.03em}
+    .now-card p{margin:0;color:var(--muted);line-height:1.65;font-size:.95rem}
+    .contact-section{padding:28px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(35,213,255,.06),rgba(124,92,255,.06));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .contact-section h2{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.04em}
+    .contact-section p{margin:0;color:var(--muted);font-size:.95rem}
+    .social-links{display:flex;gap:10px;flex-wrap:wrap}
+    .social-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-size:.9rem;transition:transform 160ms ease,border-color 160ms ease}
+    .social-btn:hover{transform:translateY(-1px);border-color:rgba(35,213,255,.3)}
+    footer{padding:28px 0 36px;color:#7f8bab;font-size:.92rem}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+    .footer-links a:hover{color:var(--text)}
+    @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.03)}}
+    @media(max-width:1060px){.hero{grid-template-columns:1fr;min-height:auto}.hero-visual{min-height:500px}}
+    @media(max-width:760px){.nav-links{display:none}.article-grid,.cards-row{grid-template-columns:1fr}.footer-row,.contact-section{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <span>Dave Brian Librea</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="login.html">Log In</a>
+      </nav>
+      <a class="btn btn-primary" href="login.html">Log In</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> IT Student · Music · Code · Curiosity</div>
+        <h1>Hi, I'm <span class="gradient-text">Dave Brian Librea</span></h1>
+        <p class="hero-copy">I'm an IT student who builds things with code, picks up instruments when I need to think, and overthinks just enough to make things better. This is my corner of the internet — a place to share what I'm learning, what I'm making, and who I'm becoming.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="about.html">Get to know me</a>
+          <a class="btn" href="login.html">Log In / Sign Up</a>
+        </div>
+        <div class="mini-stats">
+          <div class="stat"><strong>IT Student</strong><span>Learning, building, and figuring things out.</span></div>
+          <div class="stat"><strong>Music & Code</strong><span>Two languages, one kind of thinking.</span></div>
+          <div class="stat"><strong>Always curious</strong><span>If it's interesting, I'll go deep on it.</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="glass-panel">
+          <div class="panel-top">
+            <div class="chip"><span class="pulse"></span> live personal site</div>
+            <div class="chip">home page</div>
+          </div>
+          <div class="terminal">
+            <div class="terminal-title">Still learning. Still building.</div>
+            <div class="terminal-line"><span class="prompt">Who</span><span>Dave Brian Librea — IT student, musician, overthinker.</span></div>
+            <div class="terminal-line"><span class="prompt">What</span><span>Code, music, games, and ideas worth sharing.</span></div>
+            <div class="terminal-line"><span class="prompt">Why</span><span>Because building something real beats just reading about it.</span></div>
+            <div class="terminal-line"><span class="prompt">Now</span><span>Working on projects, picking up new skills every week.</span></div>
+            <div style="margin-top:22px;padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">
+              <div style="color:#8fcfff;font-size:.88rem;margin-bottom:8px">Currently exploring</div>
+              <div style="font-size:1.08rem;font-weight:700;letter-spacing:-.03em">Web dev • Music production • Problem solving</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>From the blog</h2>
+        <p class="lead">A few things I've been thinking about — on code, music, and figuring things out as I go.</p>
+      </div>
+      <div class="article-grid">
+        <article class="article">
+          <div class="tag">Thoughts on learning</div>
+          <h3>Why I think coding and playing music are the same thing</h3>
+          <p>Both start with frustration. You pick up an instrument or open a code editor, and nothing makes sense at first. You practice the same thing over and over, fail, adjust, repeat. Then one day it clicks — not because you got smarter, but because you put in the reps.</p>
+          <p>The more I learn to code, the more it feels like learning a song. There's structure, there's rhythm, there's that moment where you finally hear it all come together. I think that's why I can't stop doing either one.</p>
+        </article>
+        <article class="article">
+          <div class="tag">Student life</div>
+          <h3>Overthinking is a feature, not a bug</h3>
+          <p>Everyone tells you to stop overthinking. But honestly? Some of my best solutions came from sitting with a problem longer than I should have. When I can't sleep because a bug is stuck in my head, I usually wake up with the answer.</p>
+          <p>There's a difference between overthinking in circles and overthinking with direction. The second kind — where you keep turning a problem over until you find the angle nobody else looked at — that's just problem solving with extra steps. I'll take it.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <div class="glow-divider"></div>
+    <div class="quote-block">
+      <p class="quote-text">"The best way to learn something is to build something with it."</p>
+      <p class="quote-attr">— something I keep reminding myself</p>
+    </div>
+    <div class="glow-divider" style="margin-top:18px"></div>
+  </div>
+
+  <div class="wrap">
+    <section class="badge-section">
+      <h2>Skills &amp; tools</h2>
+      <div class="badge-row">
+        <span class="badge">💻 HTML &amp; CSS</span>
+        <span class="badge">⚙️ JavaScript</span>
+        <span class="badge">🐍 Python</span>
+        <span class="badge">🗄️ SQL</span>
+        <span class="badge">🎸 Playing instruments</span>
+        <span class="badge">🎮 Gaming</span>
+        <span class="badge">🔍 Problem solving</span>
+        <span class="badge">🧠 Overthinking (productively)</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <div class="cards-row">
+      <div class="now-card">
+        <div class="label">🟢 Currently building</div>
+        <h3>Personal website + budget tracker</h3>
+        <p>Working on my own site and a budget tracking application. Learning how to design, build, and deploy real web projects from scratch.</p>
+      </div>
+      <div class="now-card">
+        <div class="label">📖 What I'm learning</div>
+        <h3>Web development &amp; backend basics</h3>
+        <p>Diving into JavaScript, APIs, and databases. Every project teaches me something I couldn't have learned just reading about it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="contact-section" style="margin:20px 0 36px">
+      <div>
+        <h2>Say hi 👋</h2>
+        <p>I'm open to collabs, questions, or just a good conversation about code or music.</p>
+      </div>
+      <div class="social-links">
+        <a class="social-btn" href="mailto:davebrianlibrea@gmail.com">✉️ Email</a>
+        <a class="social-btn" href="https://github.com/deybu" target="_blank">🐙 GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>Dave Brian Librea</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="login.html">Log In</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
